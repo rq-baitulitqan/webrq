@@ -32,8 +32,8 @@
 
   <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
 
-    <!-- Pengantar Singkat -->
-    <section class="bg-[#eef2ef] rounded-2xl border border-[#cfd8d2] p-5 sm:p-6">
+    <!-- Pengantar Singkat (Disembunyikan saat sukses agar fokus ke pemberitahuan & resume) -->
+    <section id="introCard" class="bg-[#eef2ef] rounded-2xl border border-[#cfd8d2] p-5 sm:p-6">
       <h2 class="text-lg sm:text-xl font-bold text-[#1b221e] tracking-tight">Formulir Biodata Calon Santri</h2>
       <p class="text-sm text-[#4a564f] mt-1.5 leading-relaxed">
         Lengkapi data santri dan orang tua/wali di bawah ini. Kolom bertanda <span class="text-[#9e2a2b] font-semibold">*</span> wajib diisi sebelum dikirim.
@@ -269,23 +269,29 @@
     <!-- Pesan Error -->
     <div id="errorBox" class="hidden bg-[#f4e3e3] border border-[#d6a6a6] text-[#7c1d1e] rounded-2xl p-4 text-sm font-medium"></div>
 
-    <!-- Ringkasan Setelah Berhasil -->
-    <div id="resultBox" class="hidden bg-[#eef2ef] rounded-2xl border border-[#8fb09e] p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-[#d5ddd7] pb-3">
-        <h3 class="text-sm sm:text-base font-bold text-[#1d4633]">Pendaftaran Berhasil Disimpan</h3>
-        <span class="text-xs font-semibold text-[#23533d] bg-[#cfe0d6] border border-[#b2cabd] px-2.5 py-0.5 rounded-full">
-          Tercatat
+    <!-- Pemberitahuan Sukses & Resume Data -->
+    <div id="resultBox" class="hidden bg-[#eef2ef] rounded-2xl border border-[#8fb09e] p-5 sm:p-7 space-y-5">
+      <div class="bg-[#cfe0d6]/70 border border-[#b2cabd] rounded-xl p-4 flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <p class="text-sm sm:text-base font-bold text-[#1b221e]">
+            Pendaftaran Berhasil
+          </p>
+          <p class="text-sm text-[#35463c] leading-relaxed">
+            Jazakumullahu khairan, pendaftaran santri baru telah sukses disimpan ke sistem Rumah Qur'an Baitul Itqan. Berikut resume data yang berhasil diinput:
+          </p>
+        </div>
+        <span class="text-xs font-semibold text-[#23533d] bg-[#eef2ef] border border-[#b2cabd] px-2.5 py-0.5 rounded-full shrink-0">
+          Sukses
         </span>
       </div>
 
-      <p class="text-sm text-[#4a564f]">
-        Jazakumullahu khairan, data calon santri telah masuk ke sistem Rumah Qur'an Baitul Itqan.
-      </p>
-
-      <div class="overflow-x-auto border border-[#cfd8d2] rounded-xl bg-[#e5eae6]">
-        <table class="w-full text-left text-sm border-collapse">
-          <tbody id="summaryTable" class="divide-y divide-[#d5ddd7] text-[#242926]"></tbody>
-        </table>
+      <div class="space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#23533d]">Resume Data Pendaftaran</h3>
+        <div class="overflow-x-auto border border-[#cfd8d2] rounded-xl bg-[#e5eae6]">
+          <table class="w-full text-left text-sm border-collapse">
+            <tbody id="summaryTable" class="divide-y divide-[#d5ddd7] text-[#242926]"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="flex flex-wrap gap-2.5 pt-1">
@@ -294,14 +300,14 @@
           id="copyTextBtn"
           class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#dce3de] hover:bg-[#ced7d1] text-[#242926] transition"
         >
-          Salin Ringkasan
+          Salin Resume
         </button>
         <button
           type="button"
           id="daftarLagiBtn"
           class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#23533d] hover:bg-[#1b4130] text-[#f2f5f3] transition"
         >
-          Daftar Santri Lain
+          Input Pendaftaran Baru
         </button>
       </div>
     </div>
@@ -313,6 +319,7 @@
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6Z3NobWZna2xidHBnZ2xjYm5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxNDUwMTQsImV4cCI6MjEwMTcyMTAxNH0.BBqqL82VDj7G-unamkgGTNoiR3Eg_xGntDM4EofWhyA";
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    const introCard = document.getElementById("introCard");
     const form = document.getElementById("pendaftaranForm");
     const btnSubmit = document.getElementById("btnSubmit");
     const resetBtn = document.getElementById("resetBtn");
@@ -378,7 +385,16 @@
       errorBox.textContent = "";
     }
 
-    function renderSummary(entry) {
+    function showFormView() {
+      hideError();
+      latestEntry = null;
+      resultBox.classList.add("hidden");
+      introCard.classList.remove("hidden");
+      form.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderResumeAndHideForm(entry) {
       summaryTable.innerHTML = "";
       fieldLabels.forEach(([key, label]) => {
         const displayValue = key === "tanggal_lahir"
@@ -392,8 +408,11 @@
         `;
         summaryTable.appendChild(row);
       });
+
+      introCard.classList.add("hidden");
+      form.classList.add("hidden");
       resultBox.classList.remove("hidden");
-      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     form.addEventListener("submit", async function (e) {
@@ -430,8 +449,8 @@
         if (error) throw error;
 
         latestEntry = payload;
-        renderSummary(payload);
         form.reset();
+        renderResumeAndHideForm(payload);
       } catch (err) {
         showError("Gagal menyimpan pendaftaran ke Supabase: " + (err.message || err));
       } finally {
@@ -447,10 +466,7 @@
     });
 
     daftarLagiBtn.addEventListener("click", function () {
-      hideError();
-      latestEntry = null;
-      resultBox.classList.add("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showFormView();
     });
 
     copyTextBtn.addEventListener("click", function () {
@@ -464,7 +480,7 @@
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
         copyTextBtn.textContent = "Tersalin!";
         setTimeout(() => {
-          copyTextBtn.textContent = "Salin Ringkasan";
+          copyTextBtn.textContent = "Salin Resume";
         }, 1800);
       });
     });
