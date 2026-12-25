@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Qur'an Baitul Itqan - Pendaftaran Santri Baru</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dk8fg3wgm/image/upload/v1786163785/fav_ugojic.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 pb-16">
+
+  <!-- Top Navbar -->
+  <div class="bg-emerald-600 text-white p-3 sticky top-0 shadow-md z-10 flex justify-between items-center px-4 md:px-8">
+    <div class="flex items-center gap-2.5">
+      <img src="https://res.cloudinary.com/dk8fg3wgm/image/upload/v1786163785/fav_ugojic.png" alt="Logo RQ Baitul Itqan" class="w-8 h-8 rounded-full bg-white p-0.5 shadow-sm" />
+      <div>
+        <h1 class="text-sm sm:text-base font-bold leading-tight">Rumah Qur'an Baitul Itqan</h1>
+        <p class="text-[10px] text-emerald-100 font-medium">📝 Pendaftaran Santri Baru</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="max-w-4xl mx-auto p-4 space-y-5">
+
+    <!-- Header Card -->
+    <div class="bg-white rounded-xl shadow-sm p-5 border border-slate-100">
+      <h2 class="text-sm sm:text-base font-bold text-slate-800">Formulir Biodata Calon Santri</h2>
+      <p class="text-xs text-slate-500 mt-1">
+        Silakan isi data santri dan orang tua/wali dengan lengkap dan benar. Data pendaftaran akan langsung tersimpan ke sistem Rumah Qur'an Baitul Itqan.
+      </p>
+    </div>
+
+    <!-- Form Container -->
+    <form id="pendaftaranForm" class="bg-white rounded-xl shadow-sm p-5 border border-slate-100 space-y-5">
+
+      <!-- Bagian 1: Data Santri -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
+          <span>🧒</span> Data Santri
+        </h3>
+
+        <div>
+          <label for="nama_santri" class="block text-xs font-medium text-slate-600 mb-1">
+            Nama Santri <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="nama_santri"
+            name="nama_santri"
+            required
+            placeholder="Contoh: Ahmad Zaki"
+            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="tempat_lahir" class="block text-xs font-medium text-slate-600 mb-1">
+              Tempat Lahir <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="tempat_lahir"
+              name="tempat_lahir"
+              required
+              placeholder="Contoh: Bekasi"
+              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            />
+          </div>
+          <div>
+            <label for="tanggal_lahir" class="block text-xs font-medium text-slate-600 mb-1">
+              Tanggal Lahir <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="date"
+              id="tanggal_lahir"
+              name="tanggal_lahir"
+              required
+              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 2: Data Ayah -->
+      <div class="space-y-3 pt-1">
+        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
+          <span>👨</span> Data Ayah
+        </h3>
+
+        <div>
+          <label for="nama_ayah" class="block text-xs font-medium text-slate-600 mb-1">
+            Nama Ayah <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="nama_ayah"
+            name="nama_ayah"
+            required
+            placeholder="Nama lengkap ayah kandung"
+            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pendidikan_ayah" class="block text-xs font-medium text-slate-600 mb-1">
+              Pendidikan Ayah <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="pendidikan_ayah"
+              name="pendidikan_ayah"
+              required
+              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+            >
+              <option value="">-- Pilih Pendidikan --</option>
+              <option value="SD/MI">SD/MI</option>
+              <option value="SMP/MTs">SMP/MTs</option>
+              <option value="SMA/SMK/MA">SMA/SMK/MA</option>
+              <option value="Diploma (D1-D3)">Diploma (D1-D3)</option>
+              <option value="Sarjana (S1/D4)">Sarjana (S1/D4)</option>
+              <option value="Magister (S2)">Magister (S2)</option>
+              <option value="Doktor (S3)">Doktor (S3)</option>
+              <option value="Tidak Sekolah">Tidak Sekolah</option>
+            </select>
+          </div>
+          <div>
+            <label for="pekerjaan_ayah" class="block text-xs font-medium text-slate-600 mb-1">
+              Pekerjaan Ayah <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="pekerjaan_ayah"
+              name="pekerjaan_ayah"
+              required
+              placeholder="Contoh: Karyawan Swasta, Wiraswasta"
+              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 3: Data Ibu -->
+      <div class="space-y-3 pt-1">
+        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
+          <span>👩</span> Data Ibu
+        </h3>
+
+        <div>
+          <label for="nama_ibu" class="block text-xs font-medium text-slate-600 mb-1">
+            Nama Ibu <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="nama_ibu"
+            name="nama_ibu"
+            required
+            placeholder="Nama lengkap ibu kandung"
+            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pendidikan_ibu" class="block text-xs font-medium text-slate-600 mb-1">
+              Pendidikan Ibu <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="pendidikan_ibu"
+              name="pendidikan_ibu"
+              required
+              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+            >
+              <option value="">-- Pilih Pendidikan --</option>
+              <option value="SD/MI">SD/MI</option>
+              <option value="SMP/MTs">SMP/MTs</option>
+              <option value="SMA/SMK/MA">SMA/SMK/MA</option>
+              <option value="Diploma (D1-D3)">Diploma (D1-D3)</option>
+              <option value="Sarjana (S1/D4)">Sarjana (S1/D4)</option>
+              <option value="Magister (S2)">Magister (S2)</option>
+              <option value="Doktor (S3)">Doktor (S3)</option>
+              <option value="Tidak Sekolah">Tidak Sekolah</option>
+            </select>
+          </div>
+          <div>
+            <label for="pekerjaan_ibu" class="block text-xs font-medium text-slate-600 mb-1">
+              Pekerjaan Ibu <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="pekerjaan_ibu"
+              name="pekerjaan_ibu"
+              required
+              placeholder="Contoh: Ibu Rumah Tangga, Guru"
+              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian 4: Alamat & Kontak -->
+      <div class="space-y-3 pt-1">
+        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
+          <span>📍</span> Alamat &amp; Kontak WhatsApp
+        </h3>
+
+        <div>
+          <label for="alamat_rumah" class="block text-xs font-medium text-slate-600 mb-1">
+            Alamat Rumah <span class="text-rose-600">*</span>
+          </label>
+          <textarea
+            id="alamat_rumah"
+            name="alamat_rumah"
+            rows="3"
+            required
+            placeholder="Tuliskan alamat lengkap (jalan, RT/RW, kelurahan, kecamatan, kota/kabupaten)"
+            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="no_hp_wa" class="block text-xs font-medium text-slate-600 mb-1">
+            No. HP (WhatsApp) <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="tel"
+            id="no_hp_wa"
+            name="no_hp_wa"
+            required
+            pattern="[0-9+\-\s]{9,16}"
+            placeholder="Contoh: 081234567890"
+            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+          />
+          <p class="text-[11px] text-slate-400 mt-1">
+            Nomor akan otomatis diformat ke awalan <code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-700 font-semibold">62</code> untuk WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-col sm:flex-row justify-end gap-2 pt-3 border-t border-slate-100">
+        <button
+          type="reset"
+          id="resetBtn"
+          class="px-4 py-2.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
+        >
+          Reset Form
+        </button>
+        <button
+          type="submit"
+          id="btnSubmit"
+          class="px-5 py-2.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white transition-all shadow disabled:bg-slate-300 disabled:cursor-not-allowed"
+        >
+          Kirim Pendaftaran
+        </button>
+      </div>
+    </form>
+
+    <!-- Pesan Error -->
+    <div id="errorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-4 text-xs font-medium"></div>
+
+    <!-- Ringkasan Setelah Berhasil -->
+    <div id="resultBox" class="hidden bg-white rounded-xl shadow-sm p-5 border border-emerald-200 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+          ✅ Pendaftaran Berhasil Disimpan
+        </h3>
+        <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">
+          Tercatat
+        </span>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        Jazakumullahu khairan, biodata calon santri telah masuk ke database Rumah Qur'an Baitul Itqan.
+      </p>
+
+      <div class="overflow-x-auto border border-slate-100 rounded-lg">
+        <table class="w-full text-left text-xs border-collapse">
+          <tbody id="summaryTable" class="divide-y divide-slate-100 text-slate-700"></tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button
+          type="button"
+          id="copyTextBtn"
+          class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-all"
+        >
+          📋 Salin Ringkasan
+        </button>
+        <button
+          type="button"
+          id="daftarLagiBtn"
+          class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow"
+        >
+          + Daftar Santri Lain
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://dzgshmfgklbtpgglcbnh.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6Z3NobWZna2xidHBnZ2xjYm5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxNDUwMTQsImV4cCI6MjEwMTcyMTAxNH0.BBqqL82VDj7G-unamkgGTNoiR3Eg_xGntDM4EofWhyA";
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById("pendaftaranForm");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const resetBtn = document.getElementById("resetBtn");
+    const errorBox = document.getElementById("errorBox");
+    const resultBox = document.getElementById("resultBox");
+    const summaryTable = document.getElementById("summaryTable");
+    const copyTextBtn = document.getElementById("copyTextBtn");
+    const daftarLagiBtn = document.getElementById("daftarLagiBtn");
+
+    let latestEntry = null;
+
+    const fieldLabels = [
+      ["nama_santri", "Nama Santri"],
+      ["tempat_lahir", "Tempat Lahir"],
+      ["tanggal_lahir", "Tanggal Lahir"],
+      ["nama_ayah", "Nama Ayah"],
+      ["pendidikan_ayah", "Pendidikan Ayah"],
+      ["pekerjaan_ayah", "Pekerjaan Ayah"],
+      ["nama_ibu", "Nama Ibu"],
+      ["pendidikan_ibu", "Pendidikan Ibu"],
+      ["pekerjaan_ibu", "Pekerjaan Ibu"],
+      ["alamat_rumah", "Alamat Rumah"],
+      ["no_hp_wa", "No. HP (WhatsApp)"]
+    ];
+
+    function formatNoHp(no) {
+      if (!no) return "";
+      let cleaned = String(no).replace(/\D/g, "");
+      if (cleaned.startsWith("0")) {
+        cleaned = "62" + cleaned.substring(1);
+      }
+      return cleaned;
+    }
+
+    function formatTanggalIndonesia(dateStr) {
+      if (!dateStr) return "";
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const year = parseInt(parts[0], 10);
+      const monthIndex = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      return `${day} ${bulan[monthIndex] || parts[1]} ${year}`;
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+      errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideError() {
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+    }
+
+    function renderSummary(entry) {
+      summaryTable.innerHTML = "";
+      fieldLabels.forEach(([key, label]) => {
+        const displayValue = key === "tanggal_lahir"
+          ? formatTanggalIndonesia(entry[key])
+          : entry[key];
+        const row = document.createElement("tr");
+        row.className = "hover:bg-slate-50";
+        row.innerHTML = `
+          <td class="p-2.5 font-semibold text-slate-600 w-2/5">${escapeHtml(label)}</td>
+          <td class="p-2.5 text-slate-800">${escapeHtml(displayValue)}</td>
+        `;
+        summaryTable.appendChild(row);
+      });
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      hideError();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const payload = {
+        nama_santri: document.getElementById("nama_santri").value.trim(),
+        tempat_lahir: document.getElementById("tempat_lahir").value.trim(),
+        tanggal_lahir: document.getElementById("tanggal_lahir").value,
+        nama_ayah: document.getElementById("nama_ayah").value.trim(),
+        pendidikan_ayah: document.getElementById("pendidikan_ayah").value,
+        pekerjaan_ayah: document.getElementById("pekerjaan_ayah").value.trim(),
+        nama_ibu: document.getElementById("nama_ibu").value.trim(),
+        pendidikan_ibu: document.getElementById("pendidikan_ibu").value,
+        pekerjaan_ibu: document.getElementById("pekerjaan_ibu").value.trim(),
+        alamat_rumah: document.getElementById("alamat_rumah").value.trim(),
+        no_hp_wa: formatNoHp(document.getElementById("no_hp_wa").value.trim())
+      };
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Menyimpan...";
+
+      try {
+        const { error } = await db
+          .from("pendaftaran_santri")
+          .insert([payload]);
+
+        if (error) throw error;
+
+        latestEntry = payload;
+        renderSummary(payload);
+        form.reset();
+      } catch (err) {
+        showError("Gagal menyimpan pendaftaran ke Supabase: " + (err.message || err));
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Pendaftaran";
+      }
+    });
+
+    resetBtn.addEventListener("click", function () {
+      hideError();
+      latestEntry = null;
+      resultBox.classList.add("hidden");
+    });
+
+    daftarLagiBtn.addEventListener("click", function () {
+      hideError();
+      latestEntry = null;
+      resultBox.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    copyTextBtn.addEventListener("click", function () {
+      if (!latestEntry) return;
+      const lines = fieldLabels.map(([key, label]) => {
+        const val = key === "tanggal_lahir"
+          ? formatTanggalIndonesia(latestEntry[key])
+          : latestEntry[key];
+        return `${label}: ${val}`;
+      });
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        copyTextBtn.textContent = "✅ Tersalin!";
+        setTimeout(() => {
+          copyTextBtn.textContent = "📋 Salin Ringkasan";
+        }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>

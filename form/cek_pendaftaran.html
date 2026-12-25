@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Qur'an Baitul Itqan - Cek Status Pendaftaran Santri</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dk8fg3wgm/image/upload/v1786163785/fav_ugojic.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 pb-16">
+
+  <!-- Top Navbar -->
+  <div class="bg-emerald-600 text-white p-3 sticky top-0 shadow-md z-10 flex justify-between items-center px-4 md:px-8">
+    <div class="flex items-center gap-2.5">
+      <img src="https://res.cloudinary.com/dk8fg3wgm/image/upload/v1786163785/fav_ugojic.png" alt="Logo RQ Baitul Itqan" class="w-8 h-8 rounded-full bg-white p-0.5 shadow-sm" />
+      <div>
+        <h1 class="text-sm sm:text-base font-bold leading-tight">Rumah Qur'an Baitul Itqan</h1>
+        <p class="text-[10px] text-emerald-100 font-medium">🔎 Cek Data Pendaftaran Santri</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="text-xs bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-lg border border-emerald-500 font-medium transition-all">
+        + Form Daftar
+      </a>
+
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto p-4 space-y-4">
+
+    <!-- Header & Pencarian -->
+    <div class="bg-white rounded-xl shadow-sm p-5 border border-slate-100 space-y-3">
+      <div>
+        <h2 class="text-sm sm:text-base font-bold text-slate-800">Daftar Nama Santri &amp; Alamat Terdaftar</h2>
+        <p class="text-xs text-slate-500 mt-1">
+          Silakan cari nama calon santri untuk memastikan biodata pendaftaran sudah masuk ke sistem Rumah Qur'an Baitul Itqan.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <input
+          type="text"
+          id="searchNamaAlamat"
+          oninput="filterData()"
+          placeholder="Cari nama santri atau alamat..."
+          class="flex-1 text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+        />
+        <button
+          type="button"
+          onclick="loadDataPendaftar()"
+          class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow"
+        >
+          ↻ Muat Ulang
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+        <span id="infoStatus">Memuat data pendaftaran...</span>
+        <span id="badgeJumlah" class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded-full border border-emerald-100">0 Santri</span>
+      </div>
+    </div>
+
+    <!-- Pesan Error Jika Ada -->
+    <div id="errorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-4 text-xs font-medium"></div>
+
+    <!-- Mobile Card View -->
+    <div id="mobileListContainer" class="block md:hidden space-y-2.5">
+      <div class="p-6 text-center text-slate-400 bg-white rounded-xl border border-slate-100 text-xs">
+        Sedang memuat data...
+      </div>
+    </div>
+
+    <!-- Desktop Table View -->
+    <div class="hidden md:block bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-slate-100 border-b font-semibold text-slate-700">
+            <tr>
+              <th class="p-3 text-center w-14">No</th>
+              <th class="p-3 w-1/3">Nama Santri</th>
+              <th class="p-3">Alamat Rumah</th>
+              <th class="p-3 w-40 text-center">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="tabelPendaftarBody" class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td colspan="4" class="p-6 text-center text-slate-400">Sedang memuat data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://dzgshmfgklbtpgglcbnh.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6Z3NobWZna2xidHBnZ2xjYm5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxNDUwMTQsImV4cCI6MjEwMTcyMTAxNH0.BBqqL82VDj7G-unamkgGTNoiR3Eg_xGntDM4EofWhyA";
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let semuaPendaftar = [];
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value == null ? "" : String(value);
+      return div.innerHTML;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideError() {
+      const box = document.getElementById("errorBox");
+      box.classList.add("hidden");
+      box.textContent = "";
+    }
+
+    async function loadDataPendaftar() {
+      hideError();
+      document.getElementById("infoStatus").innerText = "Memuat data pendaftaran...";
+
+      try {
+        const { data, error } = await db
+          .from("pendaftaran_santri")
+          .select("id_pendaftaran, nama_santri, alamat_rumah")
+          .order("nama_santri", { ascending: true });
+
+        if (error) throw error;
+
+        semuaPendaftar = (data || []).slice().sort((a, b) =>
+          (a.nama_santri || "").localeCompare(b.nama_santri || "", "id", { sensitivity: "base" })
+        );
+        document.getElementById("infoStatus").innerText = "Data berhasil diperbarui";
+        filterData();
+      } catch (err) {
+        document.getElementById("infoStatus").innerText = "Gagal memuat data";
+        showError(
+          "Gagal mengambil data dari Supabase: " +
+          (err.message || err) +
+          ". Pastikan policy SELECT untuk publik (anon) pada tabel pendaftaran_santri sudah diaktifkan."
+        );
+      }
+    }
+
+    function filterData() {
+      const keyword = document.getElementById("searchNamaAlamat").value.toLowerCase().trim();
+
+      const hasil = semuaPendaftar.filter(item => {
+        if (!keyword) return true;
+        const nama = (item.nama_santri || "").toLowerCase();
+        const alamat = (item.alamat_rumah || "").toLowerCase();
+        return nama.includes(keyword) || alamat.includes(keyword);
+      });
+
+      document.getElementById("badgeJumlah").innerText = `${hasil.length} Santri`;
+      renderMobile(hasil);
+      renderDesktop(hasil);
+    }
+
+    function renderMobile(list) {
+      const container = document.getElementById("mobileListContainer");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-slate-400 bg-white rounded-xl border border-slate-100 text-xs">
+            Data santri tidak ditemukan.
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        container.innerHTML += `
+          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-slate-800 text-sm">
+                <span class="text-slate-400 font-semibold text-xs mr-1">#${idx + 1}</span>
+                ${escapeHtml(item.nama_santri)}
+              </div>
+              <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">
+                Data sudah terekam
+              </span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+              <span class="font-semibold text-slate-500">Alamat:</span> ${escapeHtml(item.alamat_rumah || "-")}
+            </p>
+          </div>
+        `;
+      });
+    }
+
+    function renderDesktop(list) {
+      const tbody = document.getElementById("tabelPendaftarBody");
+      tbody.innerHTML = "";
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="p-6 text-center text-slate-400">Data santri tidak ditemukan.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition-all">
+            <td class="p-3 text-center text-slate-400 font-semibold">${idx + 1}</td>
+            <td class="p-3 font-semibold text-slate-800">${escapeHtml(item.nama_santri)}</td>
+            <td class="p-3 text-slate-600">${escapeHtml(item.alamat_rumah || "-")}</td>
+            <td class="p-3 text-center">
+              <span class="inline-block bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+                Data sudah terekam
+              </span>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    loadDataPendaftar();
+  </script>
+</body>
+</html>
