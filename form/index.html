@@ -8,42 +8,50 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-slate-50 font-sans text-slate-800 pb-16">
+<body class="bg-[#e3e8e4] font-sans text-[#242926] pb-20 antialiased selection:bg-[#23533d] selection:text-[#f2f5f3]">
 
-  <!-- Top Navbar -->
-  <div class="bg-emerald-600 text-white p-3 sticky top-0 shadow-md z-10 flex justify-between items-center px-4 md:px-8">
-    <div class="flex items-center gap-2.5">
-      <img src="https://res.cloudinary.com/dk8fg3wgm/image/upload/v1786163785/fav_ugojic.png" alt="Logo RQ Baitul Itqan" class="w-8 h-8 rounded-full bg-white p-0.5 shadow-sm" />
-      <div>
-        <h1 class="text-sm sm:text-base font-bold leading-tight">Rumah Qur'an Baitul Itqan</h1>
-        <p class="text-[10px] text-emerald-100 font-medium">📝 Pendaftaran Santri Baru</p>
+  <!-- Header Lembut -->
+  <header class="bg-[#d7ded9] border-b border-[#c2ccc5] sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://res.cloudinary.com/dk8fg3wgm/image/upload/v1786163785/fav_ugojic.png"
+          alt="Logo RQ Baitul Itqan"
+          class="w-9 h-9 rounded-full border border-[#b9c4bc] p-0.5 bg-[#eef2ef] shrink-0"
+        />
+        <div class="leading-snug">
+          <h1 class="text-sm sm:text-base font-bold text-[#1b221e]">Rumah Qur'an Baitul Itqan</h1>
+          <p class="text-xs text-[#546159]">Pendaftaran Santri Baru</p>
+        </div>
       </div>
+      <span class="text-xs font-medium text-[#23533d] bg-[#cfe0d6] border border-[#b2cabd] px-3 py-1 rounded-full">
+        Formulir Digital
+      </span>
     </div>
+  </header>
 
-  </div>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
 
-  <div class="max-w-4xl mx-auto p-4 space-y-5">
-
-    <!-- Header Card -->
-    <div class="bg-white rounded-xl shadow-sm p-5 border border-slate-100">
-      <h2 class="text-sm sm:text-base font-bold text-slate-800">Formulir Biodata Calon Santri</h2>
-      <p class="text-xs text-slate-500 mt-1">
-        Silakan isi data santri dan orang tua/wali dengan lengkap dan benar. Data pendaftaran akan langsung tersimpan ke sistem Rumah Qur'an Baitul Itqan.
+    <!-- Pengantar Singkat -->
+    <section class="bg-[#eef2ef] rounded-2xl border border-[#cfd8d2] p-5 sm:p-6">
+      <h2 class="text-lg sm:text-xl font-bold text-[#1b221e] tracking-tight">Formulir Biodata Calon Santri</h2>
+      <p class="text-sm text-[#4a564f] mt-1.5 leading-relaxed">
+        Lengkapi data santri dan orang tua/wali di bawah ini. Kolom bertanda <span class="text-[#9e2a2b] font-semibold">*</span> wajib diisi sebelum dikirim.
       </p>
-    </div>
+    </section>
 
-    <!-- Form Container -->
-    <form id="pendaftaranForm" class="bg-white rounded-xl shadow-sm p-5 border border-slate-100 space-y-5">
+    <!-- Formulir Utama -->
+    <form id="pendaftaranForm" class="bg-[#eef2ef] rounded-2xl border border-[#cfd8d2] p-5 sm:p-7 space-y-7">
 
-      <!-- Bagian 1: Data Santri -->
-      <div class="space-y-3">
-        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
-          <span>🧒</span> Data Santri
-        </h3>
+      <!-- 1. Data Santri -->
+      <section class="space-y-4">
+        <div class="border-b border-[#d5ddd7] pb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#23533d]">1. Data Santri</h3>
+        </div>
 
         <div>
-          <label for="nama_santri" class="block text-xs font-medium text-slate-600 mb-1">
-            Nama Santri <span class="text-rose-600">*</span>
+          <label for="nama_santri" class="block text-sm font-medium text-[#242926] mb-1.5">
+            Nama Santri <span class="text-[#9e2a2b]">*</span>
           </label>
           <input
             type="text"
@@ -51,14 +59,14 @@
             name="nama_santri"
             required
             placeholder="Contoh: Ahmad Zaki"
-            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
           />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="tempat_lahir" class="block text-xs font-medium text-slate-600 mb-1">
-              Tempat Lahir <span class="text-rose-600">*</span>
+            <label for="tempat_lahir" class="block text-sm font-medium text-[#242926] mb-1.5">
+              Tempat Lahir <span class="text-[#9e2a2b]">*</span>
             </label>
             <input
               type="text"
@@ -66,33 +74,33 @@
               name="tempat_lahir"
               required
               placeholder="Contoh: Bekasi"
-              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
             />
           </div>
           <div>
-            <label for="tanggal_lahir" class="block text-xs font-medium text-slate-600 mb-1">
-              Tanggal Lahir <span class="text-rose-600">*</span>
+            <label for="tanggal_lahir" class="block text-sm font-medium text-[#242926] mb-1.5">
+              Tanggal Lahir <span class="text-[#9e2a2b]">*</span>
             </label>
             <input
               type="date"
               id="tanggal_lahir"
               name="tanggal_lahir"
               required
-              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
             />
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Bagian 2: Data Ayah -->
-      <div class="space-y-3 pt-1">
-        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
-          <span>👨</span> Data Ayah
-        </h3>
+      <!-- 2. Data Ayah -->
+      <section class="space-y-4">
+        <div class="border-b border-[#d5ddd7] pb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#23533d]">2. Data Ayah</h3>
+        </div>
 
         <div>
-          <label for="nama_ayah" class="block text-xs font-medium text-slate-600 mb-1">
-            Nama Ayah <span class="text-rose-600">*</span>
+          <label for="nama_ayah" class="block text-sm font-medium text-[#242926] mb-1.5">
+            Nama Ayah <span class="text-[#9e2a2b]">*</span>
           </label>
           <input
             type="text"
@@ -100,20 +108,20 @@
             name="nama_ayah"
             required
             placeholder="Nama lengkap ayah kandung"
-            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
           />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="pendidikan_ayah" class="block text-xs font-medium text-slate-600 mb-1">
-              Pendidikan Ayah <span class="text-rose-600">*</span>
+            <label for="pendidikan_ayah" class="block text-sm font-medium text-[#242926] mb-1.5">
+              Pendidikan Ayah <span class="text-[#9e2a2b]">*</span>
             </label>
             <select
               id="pendidikan_ayah"
               name="pendidikan_ayah"
               required
-              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
             >
               <option value="">-- Pilih Pendidikan --</option>
               <option value="SD/MI">SD/MI</option>
@@ -127,8 +135,8 @@
             </select>
           </div>
           <div>
-            <label for="pekerjaan_ayah" class="block text-xs font-medium text-slate-600 mb-1">
-              Pekerjaan Ayah <span class="text-rose-600">*</span>
+            <label for="pekerjaan_ayah" class="block text-sm font-medium text-[#242926] mb-1.5">
+              Pekerjaan Ayah <span class="text-[#9e2a2b]">*</span>
             </label>
             <input
               type="text"
@@ -136,21 +144,21 @@
               name="pekerjaan_ayah"
               required
               placeholder="Contoh: Karyawan Swasta, Wiraswasta"
-              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
             />
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Bagian 3: Data Ibu -->
-      <div class="space-y-3 pt-1">
-        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
-          <span>👩</span> Data Ibu
-        </h3>
+      <!-- 3. Data Ibu -->
+      <section class="space-y-4">
+        <div class="border-b border-[#d5ddd7] pb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#23533d]">3. Data Ibu</h3>
+        </div>
 
         <div>
-          <label for="nama_ibu" class="block text-xs font-medium text-slate-600 mb-1">
-            Nama Ibu <span class="text-rose-600">*</span>
+          <label for="nama_ibu" class="block text-sm font-medium text-[#242926] mb-1.5">
+            Nama Ibu <span class="text-[#9e2a2b]">*</span>
           </label>
           <input
             type="text"
@@ -158,20 +166,20 @@
             name="nama_ibu"
             required
             placeholder="Nama lengkap ibu kandung"
-            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
           />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="pendidikan_ibu" class="block text-xs font-medium text-slate-600 mb-1">
-              Pendidikan Ibu <span class="text-rose-600">*</span>
+            <label for="pendidikan_ibu" class="block text-sm font-medium text-[#242926] mb-1.5">
+              Pendidikan Ibu <span class="text-[#9e2a2b]">*</span>
             </label>
             <select
               id="pendidikan_ibu"
               name="pendidikan_ibu"
               required
-              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
             >
               <option value="">-- Pilih Pendidikan --</option>
               <option value="SD/MI">SD/MI</option>
@@ -185,8 +193,8 @@
             </select>
           </div>
           <div>
-            <label for="pekerjaan_ibu" class="block text-xs font-medium text-slate-600 mb-1">
-              Pekerjaan Ibu <span class="text-rose-600">*</span>
+            <label for="pekerjaan_ibu" class="block text-sm font-medium text-[#242926] mb-1.5">
+              Pekerjaan Ibu <span class="text-[#9e2a2b]">*</span>
             </label>
             <input
               type="text"
@@ -194,35 +202,35 @@
               name="pekerjaan_ibu"
               required
               placeholder="Contoh: Ibu Rumah Tangga, Guru"
-              class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+              class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
             />
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Bagian 4: Alamat & Kontak -->
-      <div class="space-y-3 pt-1">
-        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-2">
-          <span>📍</span> Alamat &amp; Kontak WhatsApp
-        </h3>
+      <!-- 4. Alamat & Kontak -->
+      <section class="space-y-4">
+        <div class="border-b border-[#d5ddd7] pb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#23533d]">4. Alamat &amp; Kontak WhatsApp</h3>
+        </div>
 
         <div>
-          <label for="alamat_rumah" class="block text-xs font-medium text-slate-600 mb-1">
-            Alamat Rumah <span class="text-rose-600">*</span>
+          <label for="alamat_rumah" class="block text-sm font-medium text-[#242926] mb-1.5">
+            Alamat Rumah <span class="text-[#9e2a2b]">*</span>
           </label>
           <textarea
             id="alamat_rumah"
             name="alamat_rumah"
             rows="3"
             required
-            placeholder="Tuliskan alamat lengkap (jalan, RT/RW, kelurahan, kecamatan, kota/kabupaten)"
-            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            placeholder="Jalan, RT/RW, kelurahan, kecamatan, kota/kabupaten"
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
           ></textarea>
         </div>
 
         <div>
-          <label for="no_hp_wa" class="block text-xs font-medium text-slate-600 mb-1">
-            No. HP (WhatsApp) <span class="text-rose-600">*</span>
+          <label for="no_hp_wa" class="block text-sm font-medium text-[#242926] mb-1.5">
+            No. HP (WhatsApp) <span class="text-[#9e2a2b]">*</span>
           </label>
           <input
             type="tel"
@@ -231,27 +239,27 @@
             required
             pattern="[0-9+\-\s]{9,16}"
             placeholder="Contoh: 081234567890"
-            class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+            class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-[#bdc7c0] bg-[#e5eae6] text-[#1b221e] placeholder:text-[#6d7a72] focus:bg-[#f2f5f3] focus:border-[#23533d] focus:ring-2 focus:ring-[#23533d]/15 outline-none transition"
           />
-          <p class="text-[11px] text-slate-400 mt-1">
-            Nomor akan otomatis diformat ke awalan <code class="bg-slate-100 px-1 py-0.5 rounded text-emerald-700 font-semibold">62</code> untuk WhatsApp.
+          <p class="text-xs text-[#546159] mt-1.5">
+            Nomor akan otomatis diformat menjadi awalan <span class="font-semibold text-[#242926]">62</span> saat disimpan.
           </p>
         </div>
-      </div>
+      </section>
 
-      <!-- Tombol Aksi -->
-      <div class="flex flex-col sm:flex-row justify-end gap-2 pt-3 border-t border-slate-100">
+      <!-- Aksi -->
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-t border-[#d5ddd7]">
         <button
           type="reset"
           id="resetBtn"
-          class="px-4 py-2.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
+          class="px-4 py-2.5 rounded-xl text-sm font-medium text-[#4a564f] hover:bg-[#dce3de] transition"
         >
-          Reset Form
+          Kosongkan Isian
         </button>
         <button
           type="submit"
           id="btnSubmit"
-          class="px-5 py-2.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white transition-all shadow disabled:bg-slate-300 disabled:cursor-not-allowed"
+          class="px-6 py-3 rounded-xl text-sm font-semibold bg-[#23533d] hover:bg-[#1b4130] active:scale-[0.99] text-[#f2f5f3] transition disabled:opacity-50"
         >
           Kirim Pendaftaran
         </button>
@@ -259,48 +267,46 @@
     </form>
 
     <!-- Pesan Error -->
-    <div id="errorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-4 text-xs font-medium"></div>
+    <div id="errorBox" class="hidden bg-[#f4e3e3] border border-[#d6a6a6] text-[#7c1d1e] rounded-2xl p-4 text-sm font-medium"></div>
 
     <!-- Ringkasan Setelah Berhasil -->
-    <div id="resultBox" class="hidden bg-white rounded-xl shadow-sm p-5 border border-emerald-200 space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider">
-          ✅ Pendaftaran Berhasil Disimpan
-        </h3>
-        <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold">
+    <div id="resultBox" class="hidden bg-[#eef2ef] rounded-2xl border border-[#8fb09e] p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#d5ddd7] pb-3">
+        <h3 class="text-sm sm:text-base font-bold text-[#1d4633]">Pendaftaran Berhasil Disimpan</h3>
+        <span class="text-xs font-semibold text-[#23533d] bg-[#cfe0d6] border border-[#b2cabd] px-2.5 py-0.5 rounded-full">
           Tercatat
         </span>
       </div>
 
-      <p class="text-xs text-slate-500">
-        Jazakumullahu khairan, biodata calon santri telah masuk ke database Rumah Qur'an Baitul Itqan.
+      <p class="text-sm text-[#4a564f]">
+        Jazakumullahu khairan, data calon santri telah masuk ke sistem Rumah Qur'an Baitul Itqan.
       </p>
 
-      <div class="overflow-x-auto border border-slate-100 rounded-lg">
-        <table class="w-full text-left text-xs border-collapse">
-          <tbody id="summaryTable" class="divide-y divide-slate-100 text-slate-700"></tbody>
+      <div class="overflow-x-auto border border-[#cfd8d2] rounded-xl bg-[#e5eae6]">
+        <table class="w-full text-left text-sm border-collapse">
+          <tbody id="summaryTable" class="divide-y divide-[#d5ddd7] text-[#242926]"></tbody>
         </table>
       </div>
 
-      <div class="flex flex-wrap gap-2 pt-2">
+      <div class="flex flex-wrap gap-2.5 pt-1">
         <button
           type="button"
           id="copyTextBtn"
-          class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-all"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#dce3de] hover:bg-[#ced7d1] text-[#242926] transition"
         >
-          📋 Salin Ringkasan
+          Salin Ringkasan
         </button>
         <button
           type="button"
           id="daftarLagiBtn"
-          class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#23533d] hover:bg-[#1b4130] text-[#f2f5f3] transition"
         >
-          + Daftar Santri Lain
+          Daftar Santri Lain
         </button>
       </div>
     </div>
 
-  </div>
+  </main>
 
   <script>
     const SUPABASE_URL = "https://dzgshmfgklbtpgglcbnh.supabase.co";
@@ -379,10 +385,10 @@
           ? formatTanggalIndonesia(entry[key])
           : entry[key];
         const row = document.createElement("tr");
-        row.className = "hover:bg-slate-50";
+        row.className = "hover:bg-[#dce3de]/60";
         row.innerHTML = `
-          <td class="p-2.5 font-semibold text-slate-600 w-2/5">${escapeHtml(label)}</td>
-          <td class="p-2.5 text-slate-800">${escapeHtml(displayValue)}</td>
+          <td class="p-3 font-medium text-[#4a564f] w-2/5">${escapeHtml(label)}</td>
+          <td class="p-3 text-[#1b221e]">${escapeHtml(displayValue)}</td>
         `;
         summaryTable.appendChild(row);
       });
@@ -456,9 +462,9 @@
         return `${label}: ${val}`;
       });
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
-        copyTextBtn.textContent = "✅ Tersalin!";
+        copyTextBtn.textContent = "Tersalin!";
         setTimeout(() => {
-          copyTextBtn.textContent = "📋 Salin Ringkasan";
+          copyTextBtn.textContent = "Salin Ringkasan";
         }, 1800);
       });
     });
